@@ -10,8 +10,10 @@ import { COPY } from "./copy.js";
 import { verdictGhostCount } from "../core/ghost-count.js";
 import {
   addVerdictGhosts,
+  createCryptSkeleton,
   createRitualGhosts,
   playSummonSmoke,
+  setSkeletonFast,
   wakeNotice,
   type MotionDeps,
   type RitualGhosts,
@@ -31,6 +33,7 @@ interface Shells {
   readonly ritual: HTMLElement;
   readonly ritualWake: HTMLElement;
   readonly ritualRoot: HTMLElement;
+  readonly ritualStage: HTMLElement;
   readonly verdict: HTMLElement;
 }
 
@@ -49,6 +52,7 @@ function findShells(): Shells {
     ritual: required("view-ritual"),
     ritualWake: required("ritual-wake"),
     ritualRoot: required("ritual-root"),
+    ritualStage: required("ritual-stage"),
     verdict: required("view-verdict"),
   };
 }
@@ -73,6 +77,13 @@ function assertNever(value: never): never {
   throw new Error(`Unhandled view: ${String(value)}`);
 }
 
+/** The text-free Verdict ghost container rendered by the Verdict view. */
+function graveyardIn(verdict: HTMLElement): HTMLElement {
+  const node = verdict.querySelector<HTMLElement>(".ghost-graveyard");
+  if (node === null) throw new Error("Missing .ghost-graveyard in the Verdict view");
+  return node;
+}
+
 function selectedSampleName(shells: Shells, selection: Selection): string {
   const name = shells.cryptRoot.querySelector(".sample-card.selected .card-name");
   return name?.textContent ?? selection.sampleId;
@@ -92,7 +103,7 @@ export function boot(): void {
   let selection: Selection | undefined;
   let ritualView: RitualView | undefined;
   const motion: MotionDeps = { timers, reducedMotion };
-  let ritualGhosts: RitualGhosts = createRitualGhosts(shells.ritual, motion);
+  let ritualGhosts: RitualGhosts = createRitualGhosts(shells.ritualStage, motion);
 
   const announceAndFocus = (view: ViewName): void => {
     const section = sectionFor(view, shells);
@@ -134,7 +145,7 @@ export function boot(): void {
             prefersReducedMotion: reducedMotion,
           });
           addVerdictGhosts(
-            shells.verdict,
+            graveyardIn(shells.verdict),
             verdictGhostCount(report.mismatchCount, report.mismatches.length, report.matchScore),
           );
         }
@@ -167,13 +178,18 @@ export function boot(): void {
     setView(state.view);
   };
 
+  const cryptSkeleton = createCryptSkeleton();
+  shells.crypt.append(cryptSkeleton);
+
   const wake = createWakeTimer({
     ...timers,
     onWake: () => {
       shells.ritualWake.replaceChildren(...wakeNotice(COPY.wakingCrypt));
+      setSkeletonFast(cryptSkeleton, true);
     },
     onSettled: () => {
       shells.ritualWake.replaceChildren();
+      setSkeletonFast(cryptSkeleton, false);
     },
   });
 
@@ -182,11 +198,12 @@ export function boot(): void {
   const cryptView: CryptView = createCryptView(shells.cryptRoot, {
     fetch: fetchFn,
     timers,
+    onWakeChange: (waking: boolean): void => setSkeletonFast(cryptSkeleton, waking),
     onSummon: (chosen: Selection): void => {
       selection = chosen;
       state = initialRitualState();
       ritualGhosts.finish();
-      ritualGhosts = createRitualGhosts(shells.ritual, motion);
+      ritualGhosts = createRitualGhosts(shells.ritualStage, motion);
       playSummonSmoke(shells.app, motion);
       ritualView = createRitualView(shells.ritualRoot, {
         onCancel: () => session.cancel(),

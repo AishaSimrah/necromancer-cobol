@@ -17,6 +17,21 @@ export function wakeNotice(text: string): readonly [HTMLElement, HTMLElement] {
   return [line, createDecoration("skeleton")];
 }
 
+export const SKELETON_FAST_CLASS = "skeleton-fast";
+
+/** The one permanent Crypt skeleton, hanging in the right gutter. Created once by boot. */
+export function createCryptSkeleton(): HTMLElement {
+  const skeleton = createDecoration("skeleton");
+  skeleton.classList.add("crypt-skeleton");
+  return skeleton;
+}
+
+/** Faster swing while "Waking the crypt…" is shown. */
+export function setSkeletonFast(skeleton: HTMLElement, fast: boolean): void {
+  if (fast) skeleton.classList.add(SKELETON_FAST_CLASS);
+  else skeleton.classList.remove(SKELETON_FAST_CLASS);
+}
+
 export interface TimerApi {
   readonly setTimeout: (callback: () => void, delayMs: number) => unknown;
   readonly clearTimeout: (handle: unknown) => void;

@@ -175,7 +175,7 @@ Facts about the API that these requirements rely on:
 
 #### Acceptance Criteria
 
-1. WHILE the Ritual is shown and Reduced_Motion is not set, THE Frontend SHALL show Ritual_Ghosts drifting upward and sideways behind the content.
+1. WHILE the Ritual is shown and Reduced_Motion is not set, THE Frontend SHALL show Ritual_Ghosts drifting upward and sideways inside the `ritual-stage`, an in-flow block of reserved height (about 200px) that contains no text and is placed outside every Ritual text element.
 2. WHEN progress increases, THE Frontend SHALL increase the number of visible Ritual_Ghosts and decrease the duration of their drift animation, in discrete steps selected by CSS class names.
 3. THE Frontend SHALL show between 2 and 12 Ritual_Ghosts, with the count computed from the ratio of `completed` to `target` and from no other value.
 4. WHEN the Ritual ends, THE Frontend SHALL fade the Ritual_Ghosts out and remove them from the DOM.
@@ -187,7 +187,7 @@ Facts about the API that these requirements rely on:
 
 #### Acceptance Criteria
 
-1. WHEN a Report_Line with `mismatchCount` greater than 0 is shown, THE Frontend SHALL show one small red Verdict_Ghost per displayed Mismatch, rising once, up to a maximum of 20 on screen.
+1. WHEN a Report_Line with `mismatchCount` greater than 0 is shown, THE Frontend SHALL show one small red Verdict_Ghost per displayed Mismatch, rising once inside the `ghost-graveyard`, an in-flow block of reserved height (about 80px) that contains no text and sits between the headline and the counts line, up to a maximum of 20 on screen.
 2. WHEN a Report_Line has more than 20 Mismatch entries, THE Frontend SHALL show 20 Verdict_Ghosts.
 3. WHEN the Match_Score equals exactly 1, THE Frontend SHALL show no Verdict_Ghost.
 4. THE Frontend SHALL NOT show a Verdict_Ghost for an Error_Line.
@@ -201,7 +201,7 @@ Facts about the API that these requirements rely on:
 
 1. THE Frontend SHALL mark every Decoration with `aria-hidden="true"`, and SHALL NOT make a Decoration focusable.
 2. THE Frontend SHALL place every Decoration behind text content in stacking order and SHALL set `pointer-events` to `none` on every Decoration.
-3. THE Frontend SHALL position Decorations so that no Decoration overlaps the Match_Score, the Mismatch table or a source panel with an opacity above 0.15 over text.
+3. THE Frontend SHALL place the Ritual_Ghosts and Verdict_Ghosts only in the text-free `ritual-stage` and `ghost-graveyard` areas, so that no such Decoration overlaps the Match_Score, the Mismatch table, a source panel or any other text.
 4. THE Frontend SHALL animate Decorations only through the CSS properties `transform` and `opacity`.
 5. WHILE Reduced_Motion is set, THE Frontend SHALL remove the Skeleton swing, the Ritual_Ghost drift, the smoke plume, the progress count-up and the row rise animation, and SHALL fade each Decoration in over at most 300 ms or show it static.
 6. THE Frontend SHALL use text and background colors with a contrast ratio of at least 4.5:1 for body text and code.

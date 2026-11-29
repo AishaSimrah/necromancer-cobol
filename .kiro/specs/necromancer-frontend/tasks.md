@@ -167,7 +167,7 @@ Rules for every task:
     - Manual step for the user: report any failure so it can be fixed in a follow-up task
     - _Requirements: 1.9, 3.2, 5.1, 5.2, 5.5_
 
-- [ ] 6. Decorations and SVG artwork
+- [x] 6. Decorations and SVG artwork
   - [x] 6.1 Create the SVG files, `decorations.ts` and the Skeleton
     - Original artwork in `public/decor/`: `skeleton.svg`, `ghost-a.svg`, `ghost-b.svg` (two distinct shapes), `verdict-ghost.svg` (red `#FF777A`), `smoke.svg`. Presentation attributes only: no `<style>`, `style` attribute, `<script>`, event attribute, `data:` URL or external `href`. The real `skeleton.svg` artwork replaces the placeholder created in task 1.3, keeping the same file name and the same restrictions (presentation attributes only, no style, script, event attribute, `data:` URL or external reference)
     - `dom/decorations.ts`: `createElement("img")` (or `div` for fog) with attributes from `decorationAttrs(kind)` applied by `setAttribute`
@@ -178,7 +178,7 @@ Rules for every task:
     - Summon smoke plume above the button for at most 1200 ms, skipped under reduced motion
     - Verdict: `verdictGhostCount(mismatchCount, displayedRows, matchScore)` red ghosts rising once (cap 20); none at score 1; none in error and Interrupted views
     - _Requirements: 3.6, 4.5, 8.1, 8.2, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4_
-  - [ ] 6.3 Add fog, decoration keyframes and the Reduced_Motion block to `app.css`
+  - [x] 6.3 Add fog, decoration keyframes and the Reduced_Motion block to `app.css`
     - `.decor` rules: `pointer-events: none`, `z-index` below content, opacity at most 0.15 where over text; fog layers and ember drift; Skeleton swing, ghost drift, smoke, Verdict ghost rise keyframes using only `transform` and `opacity`
     - One `@media (prefers-reduced-motion: reduce)` block removing Skeleton swing, ghost drift, smoke, fog, ember drift, row rise and Verdict ghost rise; decorations static or fading in within 300 ms
     - _Requirements: 10.2, 10.3, 10.4, 10.5, 7.3_

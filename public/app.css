@@ -1,4 +1,4 @@
-/* The Crypt theme. Palette and type follow the workspace spooky-theme rule. */
+﻿/* The Crypt theme. Palette and type follow the workspace spooky-theme rule. */
 
 @font-face {
   font-family: "JetBrains Mono";
@@ -653,26 +653,10 @@ button:disabled {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .row-rise {
-    animation: none;
-  }
-
-  .sample-card,
-  .btn-summon,
-  .progress-bar {
-    transition: none;
-  }
-
-  .sample-card:hover:not(:disabled) {
-    transform: none;
-  }
-}
-
 /* Generated families: ghost slots, ghost speeds, progress steps, row rise delays */
 
 .ghost-slot-1 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 7%;
   width: 48px;
@@ -682,7 +666,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-2 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 14%;
   width: 48px;
@@ -692,7 +676,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-3 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 21%;
   width: 48px;
@@ -702,7 +686,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-4 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 28%;
   width: 48px;
@@ -712,7 +696,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-5 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 35%;
   width: 48px;
@@ -722,7 +706,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-6 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 42%;
   width: 48px;
@@ -732,7 +716,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-7 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 49%;
   width: 48px;
@@ -742,7 +726,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-8 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 56%;
   width: 48px;
@@ -752,7 +736,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-9 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 63%;
   width: 48px;
@@ -762,7 +746,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-10 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 70%;
   width: 48px;
@@ -772,7 +756,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-11 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 77%;
   width: 48px;
@@ -782,7 +766,7 @@ button:disabled {
   z-index: 0;
 }
 .ghost-slot-12 {
-  position: fixed;
+  position: absolute;
   bottom: 10%;
   left: 84%;
   width: 48px;
@@ -927,12 +911,6 @@ button:disabled {
   animation-delay: 0.95s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [class*="ghost-speed-"] {
-    animation: none;
-  }
-}
-
 .variant-host,
 .content-host {
   display: block;
@@ -959,7 +937,7 @@ button:disabled {
     transform: translateY(60px);
   }
   to {
-    opacity: 0.12;
+    opacity: 0.7;
     transform: translateY(0);
   }
 }
@@ -974,7 +952,7 @@ button:disabled {
 }
 
 .ritual-smoke {
-  position: fixed;
+  position: absolute;
   bottom: 4%;
   right: 8%;
   width: 120px;
@@ -985,113 +963,275 @@ button:disabled {
 
 .summon-smoke {
   position: fixed;
-  bottom: 72px;
-  left: 50%;
+  bottom: 16px;
+  right: 24px;
   width: 96px;
   height: 96px;
-  margin-left: -48px;
   z-index: 2;
   animation: smoke-rise 1s ease-in-out both;
 }
 
 .verdict-ghost-rise {
-  position: fixed;
-  bottom: 6%;
+  flex: 0 0 auto;
   width: 56px;
   height: 56px;
-  z-index: 0;
-  opacity: 0.12;
+  opacity: 0.7;
+  pointer-events: none;
   animation: verdict-ghost-rise 1s ease-in-out both;
 }
+
+/* In-flow, text-free decoration areas: decorations never sit over text */
+.ghost-graveyard {
+  display: flex;
+  flex-wrap: wrap;
+  height: 80px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ritual-stage {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  pointer-events: none;
+}
 .verdict-ghost-1 {
-  left: 3%;
   animation-delay: 0s;
 }
 .verdict-ghost-2 {
-  left: 7.7%;
   animation-delay: 0.05s;
 }
 .verdict-ghost-3 {
-  left: 12.4%;
   animation-delay: 0.1s;
 }
 .verdict-ghost-4 {
-  left: 17.1%;
   animation-delay: 0.15s;
 }
 .verdict-ghost-5 {
-  left: 21.8%;
   animation-delay: 0.2s;
 }
 .verdict-ghost-6 {
-  left: 26.5%;
   animation-delay: 0.25s;
 }
 .verdict-ghost-7 {
-  left: 31.2%;
   animation-delay: 0.3s;
 }
 .verdict-ghost-8 {
-  left: 35.9%;
   animation-delay: 0.35s;
 }
 .verdict-ghost-9 {
-  left: 40.6%;
   animation-delay: 0.4s;
 }
 .verdict-ghost-10 {
-  left: 45.3%;
   animation-delay: 0.45s;
 }
 .verdict-ghost-11 {
-  left: 50%;
   animation-delay: 0.5s;
 }
 .verdict-ghost-12 {
-  left: 54.7%;
   animation-delay: 0.55s;
 }
 .verdict-ghost-13 {
-  left: 59.4%;
   animation-delay: 0.6s;
 }
 .verdict-ghost-14 {
-  left: 64.1%;
   animation-delay: 0.65s;
 }
 .verdict-ghost-15 {
-  left: 68.8%;
   animation-delay: 0.7s;
 }
 .verdict-ghost-16 {
-  left: 73.5%;
   animation-delay: 0.75s;
 }
 .verdict-ghost-17 {
-  left: 78.2%;
   animation-delay: 0.8s;
 }
 .verdict-ghost-18 {
-  left: 82.9%;
   animation-delay: 0.85s;
 }
 .verdict-ghost-19 {
-  left: 87.6%;
   animation-delay: 0.9s;
 }
 .verdict-ghost-20 {
-  left: 92.3%;
   animation-delay: 0.95s;
 }
 
+/* Crypt skeleton: right gutter on wide screens, rope anchored at the top of the page */
+#app {
+  position: relative;
+}
+
+.crypt-skeleton {
+  display: none;
+}
+
+@keyframes skeleton-swing {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-header,
+  .screen-crypt {
+    padding-right: 200px;
+  }
+
+  .crypt-skeleton {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 60px;
+    width: 80px;
+    height: 200px;
+    z-index: 0;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    animation: skeleton-swing 6s ease-in-out infinite alternate;
+  }
+
+  .crypt-skeleton.skeleton-fast {
+    animation-duration: 1.6s;
+  }
+}
+
+/* Task 6.3: shared decoration rules (zero specificity so specific rules keep their own z-index) */
+:where(.decor) {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decor-ghost-a,
+.decor-ghost-b {
+  max-width: 100%;
+}
+
+/* Ambient layers sit behind all content (z-index -1) and never take pointer events */
+@keyframes fog-drift-a {
+  from {
+    opacity: 0.06;
+    transform: translateX(-4%);
+  }
+  to {
+    opacity: 0.12;
+    transform: translateX(4%);
+  }
+}
+
+@keyframes fog-drift-b {
+  from {
+    opacity: 0.1;
+    transform: translateX(5%);
+  }
+  to {
+    opacity: 0.05;
+    transform: translateX(-5%);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60vh);
+  }
+}
+
+body::before,
+body::after,
+.decor-fog {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  inset: auto -10% 0 -10%;
+  height: 45vh;
+  background: radial-gradient(ellipse at 30% 100%, #101810 0%, transparent 70%);
+  opacity: 0.12;
+  animation: fog-drift-a 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  inset: auto -10% 0 -10%;
+  height: 35vh;
+  background: radial-gradient(ellipse at 70% 100%, #081010 0%, transparent 70%);
+  opacity: 0.1;
+  animation: fog-drift-b 14s ease-in-out infinite alternate;
+}
+
+.decor-fog {
+  inset: auto -10% 0 -10%;
+  height: 40vh;
+  background: radial-gradient(ellipse at 50% 100%, #101810 0%, transparent 70%);
+  opacity: 0.1;
+  animation: fog-drift-a 20s ease-in-out infinite alternate;
+}
+
+/* Embers: two tiny dots rising from the bottom of the viewport */
+html::before {
+  content: "";
+  position: fixed;
+  left: 20%;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--match);
+  box-shadow: 40vw -10vh 0 var(--match-dark);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  animation: ember-rise 12s ease-in infinite;
+}
+
+/* Reduced motion: no ambient or state animation; decorations are static */
 @media (prefers-reduced-motion: reduce) {
-  .ritual-smoke,
-  .summon-smoke,
-  .verdict-ghost-rise {
+  .crypt-skeleton,
+  .crypt-skeleton.skeleton-fast {
     animation: none;
   }
 
+  .row-rise,
+  [class*="ghost-speed-"],
+  .ritual-smoke,
+  .summon-smoke,
+  .verdict-ghost-rise,
+  body::before,
+  body::after,
+  .decor-fog,
+  html::before {
+    animation: none;
+  }
+
+  html::before {
+    display: none;
+  }
+
+  .ritual-smoke,
+  [class*="ghost-speed-"] {
+    opacity: 0.15;
+  }
+
+  .sample-card,
+  .btn-summon,
+  .progress-bar,
   .decor-fade-out {
     transition: none;
+  }
+
+  .sample-card:hover:not(:disabled) {
+    transform: none;
   }
 }

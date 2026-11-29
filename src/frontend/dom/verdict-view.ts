@@ -190,6 +190,13 @@ function countUp(
   deps.requestAnimationFrame(step);
 }
 
+/** Text-free, in-flow area (reserved height) that holds the Verdict ghosts. Always present in the Verdict so the layout stays stable. */
+export function renderGraveyard(): HTMLElement {
+  const graveyard = el("div", { className: "ghost-graveyard" });
+  graveyard.setAttribute("aria-hidden", "true");
+  return graveyard;
+}
+
 /** Renders the Verdict for a complete report. */
 export function renderVerdictView(root: HTMLElement, report: ReportWire, deps: VerdictViewDeps): void {
   const score = el("p", { className: "match-score" });
@@ -199,7 +206,7 @@ export function renderVerdictView(root: HTMLElement, report: ReportWire, deps: V
     className: "verdict-subject",
     text: `${deps.sampleName} · ${deps.selection.variant}`,
   });
-  root.replaceChildren(heading(COPY.headingVerdict), which, score, headline, perfect, renderStats(report));
+  root.replaceChildren(heading(COPY.headingVerdict), which, score, headline, perfect, renderGraveyard(), renderStats(report));
   const parts = [renderGroups(report), renderInconclusive(report), renderMismatchSection(report), renderShrunk(report)];
   for (const part of parts) if (part !== undefined) root.append(part);
   root.append(button(RETURN_LABEL, "btn-return", () => deps.onReturn(deps.selection)));

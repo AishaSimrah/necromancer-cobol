@@ -456,6 +456,7 @@ Headings are "The Crypt", "The Ritual", "The Verdict" (Req 11.3). The perfect-sc
 - If it fires first, the view shows `COPY.wakingCrypt` and the Skeleton decoration (`<img src="/decor/skeleton.svg">`). When headers or the first line arrive afterwards, both are removed.
 - If the response arrives within 3000 ms, the timer is cleared before it fires and neither is ever shown (Req 5.3).
 - For the sample catalog (5.6), the same timer is used and the notice stays in the Crypt until the catalog request ends. The Skeleton and notice are removed on success and on failure.
+- In the Crypt the Skeleton is one permanent decoration (`.crypt-skeleton`, hanging in a reserved right gutter at viewport widths of 1100px and more, hidden below). While "Waking the crypt…" is shown, the class `skeleton-fast` speeds up its swing and is removed when the notice settles. The Ritual wake notice still creates its own Skeleton through `wakeNotice`.
 - Skeleton swing: CSS keyframes on `transform` only (rotate around the rope anchor, Req 5.4); under Reduced_Motion the swing is removed and the Skeleton is shown static or fades in within 300 ms.
 
 ### 15. Ritual view (Req 4, 8)

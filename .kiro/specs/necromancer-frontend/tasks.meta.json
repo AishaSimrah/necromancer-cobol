@@ -200,6 +200,45 @@
         "executionId": "ee175e43-71a9-469f-ac76-035ac5bd8c26",
         "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
         "timestamp": 1795949854179
+      },
+      {
+        "executionId": "b328c979-09a5-45cf-8555-b6435f0752b2",
+        "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
+        "timestamp": 1795961067652
+      },
+      {
+        "executionId": "b328c979-09a5-45cf-8555-b6435f0752b2",
+        "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
+        "timestamp": 1795961290607
+      },
+      {
+        "executionId": "8494b9dc-e62f-4d7a-b1f4-945995e929a1",
+        "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
+        "timestamp": 1795961490412
+      },
+      {
+        "executionId": "8494b9dc-e62f-4d7a-b1f4-945995e929a1",
+        "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
+        "timestamp": 1795961746433
+      }
+    ],
+    "6.3 Add fog, decoration keyframes and the Reduced_Motion block to `app.css`": [
+      {
+        "executionId": "4fafc905-7b78-4196-a45f-3f43b7abdb14",
+        "chatSessionId": "sess_28ff15a9-a85d-4275-9391-90f1e3eb5622",
+        "timestamp": 1795961816704
+      },
+      {
+        "executionId": "4fafc905-7b78-4196-a45f-3f43b7abdb14",
+        "chatSessionId": "sess_28ff15a9-a85d-4275-9391-90f1e3eb5622",
+        "timestamp": 1795961958688
+      }
+    ],
+    "6. Decorations and SVG artwork": [
+      {
+        "executionId": "4fafc905-7b78-4196-a45f-3f43b7abdb14",
+        "chatSessionId": "sess_28ff15a9-a85d-4275-9391-90f1e3eb5622",
+        "timestamp": 1795961958961
       }
     ]
   }

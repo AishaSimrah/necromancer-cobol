@@ -8,7 +8,6 @@ import {
   type FetchFn,
 } from "./api-client.js";
 import { COPY } from "./copy.js";
-import { wakeNotice } from "./decorations.js";
 import { createWakeTimer, type TimerApi } from "./wake-timer.js";
 
 export const VARIANTS: readonly Variant[] = ["correct", "subtle", "naive"];
@@ -18,6 +17,8 @@ export interface CryptViewDeps {
   readonly timers: TimerApi;
   /** Called when the user presses Summon with the current selection. */
   readonly onSummon: (selection: Selection) => void;
+  /** Called with true when "Waking the crypt…" appears and false when it is removed. */
+  readonly onWakeChange?: (waking: boolean) => void;
 }
 
 export interface CryptView {
@@ -234,8 +235,14 @@ export function createCryptView(root: HTMLElement, deps: CryptViewDeps): CryptVi
   const loadCatalog = async (restore: Selection | undefined): Promise<void> => {
     const wake = createWakeTimer({
       ...deps.timers,
-      onWake: () => status.replaceChildren(...wakeNotice(COPY.wakingCrypt)),
-      onSettled: () => status.replaceChildren(),
+      onWake: () => {
+        status.replaceChildren(el("p", { text: COPY.wakingCrypt }));
+        deps.onWakeChange?.(true);
+      },
+      onSettled: () => {
+        status.replaceChildren();
+        deps.onWakeChange?.(false);
+      },
     });
     status.replaceChildren();
     wake.start();
