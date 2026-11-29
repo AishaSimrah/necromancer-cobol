@@ -150,7 +150,7 @@ Rules for every task:
     - `tests/frontend/proof-session.test.ts`: fake `fetch` and timers; request body has exactly `sampleId` and `variant`; busy retries every 5000 ms and stops after 6; cancel clears the timer and sends no further request; `unreadable` aborts; stream end without terminal line dispatches `stream-ended`; network failure and non-200 without Error_Line map to the fixed client failures
     - _Requirements: 3.2, 4.7, 4.8, 5.1, 5.3, 7.8, 7.12, 7.13, 7.16, 7.17, 11.9_
 
-- [ ] 4. Checkpoint - working page against the real server
+- [x] 4. Checkpoint - working page against the real server
   - Run `npm run typecheck`, `npm run lint`, `npx vitest --run` and `npm run build`
   - Start the server (the user starts it manually in a terminal; give the exact command from the repo's README or `package.json`) and load the page. Confirm the Crypt loads the three samples, source panels fill, and a proof runs to a Verdict or to an Error view
   - Run `scripts/run-samples.sh`. Ensure all tests pass, ask the user if questions arise.
