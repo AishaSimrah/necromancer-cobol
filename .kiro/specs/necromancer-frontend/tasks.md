@@ -122,13 +122,13 @@ Rules for every task:
     - _Requirements: 4.11, 5.1, 5.3, 10.1, 12.8_
 
 - [ ] 3. DOM layer and page (no decorations yet)
-  - [ ] 3.1 Implement `api-client.ts`, `proof-session.ts`, `wake-timer.ts` and `copy.ts`
+  - [x] 3.1 Implement `api-client.ts`, `proof-session.ts`, `wake-timer.ts` and `copy.ts`
     - `api-client.ts`: `getHealth`, `getSamples`, `getSampleDetail`, `startProve(sampleId, variant, signal)` posting exactly `{ sampleId, variant }`; 200 streams through `TextDecoder` (`stream: true`), the splitter and `classifyLine`; non-200 bodies parsed as Error_Line, else `client-failure` `http-status` with the numeric status; rejected `fetch` becomes `unreachable`
     - `proof-session.ts`: injected `fetch`, `setTimeout`, `clearTimeout`; `AbortController` per request; busy retry execution through `nextBusyStep`; cancel clears the timer and aborts; stops at the first terminal line and aborts on `unreadable`; stream end without terminal line dispatches `stream-ended`; one `pagehide` listener aborts the request and clears the timer
     - `wake-timer.ts`: injected timers and `WAKE_DELAY_MS`; started on request send, cleared on first headers or line
     - `copy.ts`: every fixed string from the design copy table
     - _Requirements: 1.8, 1.10, 3.2, 4.1, 4.7, 4.8, 4.9, 4.10, 5.1, 5.2, 5.3, 7.8, 7.12, 7.13, 7.16, 7.17, 11.9_
-  - [ ] 3.2 Implement the Crypt view
+  - [~] 3.2 Implement the Crypt view
     - `dom/crypt-view.ts`: health call once at load (fire-and-forget), catalog render with one card per sample (`name`, `trapLabel`), first sample auto-selected, detail request on selection, retry button on catalog failure, message in place of panels and Summon disabled on detail failure
     - COBOL and TypeScript panels with per-line text nodes and line numbers, `line-curse` and `line-marker` classes, curse chips, `fidelityPact` list, Variant radio selector (`correct` default, no new request on change), provenance text, oracle-unavailable notice with Summon still enabled, "Waking the crypt…" text while the catalog request exceeds the Wake_Delay
     - Summon button disabled until detail loaded and while a Proof runs; cards and selector disabled while a Proof runs. No upload, textarea or drop zone. All source inserted as text
