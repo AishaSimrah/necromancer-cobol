@@ -42,7 +42,10 @@ function renderGroups(report: ReportWire): HTMLElement {
   section.append(el("h3", { text: "Evidence" }));
   const list = el("ul", { className: "group-rows" });
   for (const group of report.groups) {
-    list.append(el("li", { className: "group-row", text: `${group.group}: ${group.matched} of ${group.conclusive} matched` }));
+    const colorClass = group.matched === group.conclusive ? "score-match" : "score-mismatch";
+    list.append(
+      el("li", { className: `group-row ${colorClass}`, text: `${group.group}: ${group.matched} of ${group.conclusive} matched` }),
+    );
   }
   section.append(list);
   return section;

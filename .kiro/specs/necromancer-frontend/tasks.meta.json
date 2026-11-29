@@ -170,6 +170,25 @@
         "chatSessionId": "sess_700a5f97-600d-4c74-91e0-32dd8f1be3e3",
         "timestamp": 1795935166605
       }
+    ],
+    "3.4 Implement `boot.ts`, `index.html`, `app.css` and wire `main.ts`": [
+      {
+        "executionId": "d2a4c50f-6be2-47ad-a307-0eb1c5320796",
+        "chatSessionId": "sess_72bf18b9-b308-44f1-b1cf-6964fb41c99b",
+        "timestamp": 1795935262566
+      },
+      {
+        "executionId": "d2a4c50f-6be2-47ad-a307-0eb1c5320796",
+        "chatSessionId": "sess_72bf18b9-b308-44f1-b1cf-6964fb41c99b",
+        "timestamp": 1795935825078
+      }
+    ],
+    "3. DOM layer and page (no decorations yet)": [
+      {
+        "executionId": "d2a4c50f-6be2-47ad-a307-0eb1c5320796",
+        "chatSessionId": "sess_72bf18b9-b308-44f1-b1cf-6964fb41c99b",
+        "timestamp": 1795935825246
+      }
     ]
   }
 }

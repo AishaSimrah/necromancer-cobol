@@ -121,7 +121,7 @@ Rules for every task:
     - `tests/frontend/decor-spec.test.ts`: every kind has `aria-hidden="true"`, no `style`, no `tabindex`; file-backed kinds have `src` under `/decor/` and `alt=""`; `fog` has no `src`
     - _Requirements: 4.11, 5.1, 5.3, 10.1, 12.8_
 
-- [ ] 3. DOM layer and page (no decorations yet)
+- [x] 3. DOM layer and page (no decorations yet)
   - [x] 3.1 Implement `api-client.ts`, `proof-session.ts`, `wake-timer.ts` and `copy.ts`
     - `api-client.ts`: `getHealth`, `getSamples`, `getSampleDetail`, `startProve(sampleId, variant, signal)` posting exactly `{ sampleId, variant }`; 200 streams through `TextDecoder` (`stream: true`), the splitter and `classifyLine`; non-200 bodies parsed as Error_Line, else `client-failure` `http-status` with the numeric status; rejected `fetch` becomes `unreachable`
     - `proof-session.ts`: injected `fetch`, `setTimeout`, `clearTimeout`; `AbortController` per request; busy retry execution through `nextBusyStep`; cancel clears the timer and aborts; stops at the first terminal line and aborts on `unreadable`; stream end without terminal line dispatches `stream-ended`; one `pagehide` listener aborts the request and clears the timer
@@ -138,7 +138,7 @@ Rules for every task:
     - `dom/verdict-view.ts`: score, headline and color class, `perfectScoreLine`, counts, `casesRun`, `seed`, `elapsedMs`, group rows, inconclusive section, sample name and Variant, return button restoring the previous Selection, `requestAnimationFrame` count-up of 900 ms using `formatMatchScore(final * t)` (skipped under `matchMedia` reduced motion), mismatch table (`input`, `oracleOutput`, `candidateOutput`, `group`, `white-space: pre` cells, `rowRiseClass`), `shrunkExamples`, truncation notice, no table when `mismatchCount` is 0, Interrupted view (cause, `casesRun`, partial mismatch list, no score)
     - `dom/error-view.ts`: the mapping table from the design, text only, return-to-Crypt button in every error view
     - _Requirements: 4.2, 4.3, 4.4, 4.6, 4.10, 4.11, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 7.13, 7.14, 7.15, 7.16, 7.17_
-  - [ ] 3.4 Implement `boot.ts`, `index.html`, `app.css` and wire `main.ts`
+  - [x] 3.4 Implement `boot.ts`, `index.html`, `app.css` and wire `main.ts`
     - `boot.ts`: owns the single `ViewState` and `Selection`, calls `reduceStreamEvent`, exhaustive `switch` over `ViewName`; on every view change sets the live region text and moves focus to the heading (`tabindex="-1"`); Summon starts a `ProofSession` and moves to the Ritual
     - `public/index.html`: root `<div id="app">`, stylesheet link, `<script type="module" src="/app.js">`, live region, section shells, same-origin preload of the JetBrains Mono font; no inline script, style, `style` attribute or event attribute, no third-party URL
     - `public/app.css`: palette and typography from the theme (near-black background, `#38F888`, `#FF777A`, Cinzel for logo and screen titles only), three `@font-face` rules with `font-display: swap`, tombstone cards, 900 px breakpoint, panel and table `overflow-x: auto`, 44 px touch targets, `:focus-visible` outline, class families `.ghost-slot-1..12`, `.ghost-speed-1..4`, `.progress-step-0..20`, `.row-rise` and `.row-rise-0..19` (only `transform` and `opacity` in keyframes)

@@ -87,11 +87,17 @@ function renderPact(detail: SampleDetail): HTMLElement {
   return box;
 }
 
+function provenanceText(translation: TranslationWire): string {
+  const { label, generatedWith, date } = translation.provenance;
+  const parts = label.includes(generatedWith) ? [label, date] : [label, generatedWith, date];
+  return parts.join(" · ");
+}
+
 function renderProvenance(translation: TranslationWire | undefined): HTMLElement {
   const text =
     translation === undefined
       ? ""
-      : `${translation.provenance.label} · ${translation.provenance.generatedWith} · ${translation.provenance.date}`;
+      : provenanceText(translation);
   return el("p", { className: "provenance", text });
 }
 

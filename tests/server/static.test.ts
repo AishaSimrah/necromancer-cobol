@@ -246,9 +246,11 @@ describe("static serving examples", () => {
     expect((await send("GET", "/app.js?v=1")).status).toBe(200);
   });
 
-  it("the real placeholder public/index.html names the app and has no script", async () => {
+  it("the real public/index.html names the app and has no inline script", async () => {
     const html = await readFile(path.join(process.cwd(), "public", "index.html"), "utf8");
     expect(html).toContain("Necromancer");
-    expect(html.toLowerCase()).not.toContain("<script");
+    const scripts = html.toLowerCase().match(/<script[^>]*>/g) ?? [];
+    for (const tag of scripts) expect(tag).toContain(" src=");
+    expect(html.toLowerCase()).not.toMatch(/<script[^>]*>[^<]+<\/script>/);
   });
 });

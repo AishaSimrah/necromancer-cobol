@@ -4,9 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Necromancer</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-400.woff2" />
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <h1>Necromancer</h1>
-    <p>Legacy code never dies. Necromancer raises it from the dead, and proves the resurrection is faithful.</p>
+    <div id="app">
+      <header class="site-header">
+        <span class="logo">Necromancer</span>
+        <span class="tagline">Legacy code never dies. Necromancer raises it from the dead, and proves the resurrection is faithful.</span>
+      </header>
+      <div id="live-region" class="sr-only" aria-live="polite" role="status"></div>
+      <main>
+        <section id="view-crypt" class="screen screen-crypt">
+          <h2 id="crypt-heading" class="view-heading" tabindex="-1">The Crypt</h2>
+          <div id="crypt-root"></div>
+        </section>
+        <section id="view-ritual" class="screen screen-ritual" hidden>
+          <p id="ritual-wake" class="wake-notice"></p>
+          <div id="ritual-root"></div>
+        </section>
+        <section id="view-verdict" class="screen screen-verdict" hidden></section>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,1 +1,1 @@
-document.title = "Necromancer";
+import "./dom/boot.js";
