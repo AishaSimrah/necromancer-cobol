@@ -168,7 +168,7 @@ Rules for every task:
     - _Requirements: 1.9, 3.2, 5.1, 5.2, 5.5_
 
 - [ ] 6. Decorations and SVG artwork
-  - [ ] 6.1 Create the SVG files, `decorations.ts` and the Skeleton
+  - [x] 6.1 Create the SVG files, `decorations.ts` and the Skeleton
     - Original artwork in `public/decor/`: `skeleton.svg`, `ghost-a.svg`, `ghost-b.svg` (two distinct shapes), `verdict-ghost.svg` (red `#FF777A`), `smoke.svg`. Presentation attributes only: no `<style>`, `style` attribute, `<script>`, event attribute, `data:` URL or external `href`. The real `skeleton.svg` artwork replaces the placeholder created in task 1.3, keeping the same file name and the same restrictions (presentation attributes only, no style, script, event attribute, `data:` URL or external reference)
     - `dom/decorations.ts`: `createElement("img")` (or `div` for fog) with attributes from `decorationAttrs(kind)` applied by `setAttribute`
     - Show the Skeleton with "Waking the crypt…" in the Crypt and the Ritual while the wake timer has fired, and remove both on first headers or line, on catalog success and on failure

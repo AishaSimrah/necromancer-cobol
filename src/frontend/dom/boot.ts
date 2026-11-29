@@ -7,6 +7,7 @@ import {
 } from "../core/view-state.js";
 import type { Selection } from "../core/selection.js";
 import { COPY } from "./copy.js";
+import { wakeNotice } from "./decorations.js";
 import { createCryptView, type CryptView } from "./crypt-view.js";
 import { renderErrorView } from "./error-view.js";
 import { createProofSession, type ProofSession } from "./proof-session.js";
@@ -146,10 +147,10 @@ export function boot(): void {
   const wake = createWakeTimer({
     ...timers,
     onWake: () => {
-      shells.ritualWake.textContent = COPY.wakingCrypt;
+      shells.ritualWake.replaceChildren(...wakeNotice(COPY.wakingCrypt));
     },
     onSettled: () => {
-      shells.ritualWake.textContent = "";
+      shells.ritualWake.replaceChildren();
     },
   });
 
@@ -165,7 +166,7 @@ export function boot(): void {
         onCancel: () => session.cancel(),
         now: () => Date.now(),
       });
-      shells.ritualWake.textContent = "";
+      shells.ritualWake.replaceChildren();
       setView("ritual");
       session.start(chosen.sampleId, chosen.variant);
     },

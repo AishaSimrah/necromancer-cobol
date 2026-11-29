@@ -1,5 +1,4 @@
 import type { SampleDetail, SampleSummary, TranslationWire } from "../../server/wire.js";
-import { decorationAttrs } from "../core/decor-spec.js";
 import type { Selection, Variant } from "../core/selection.js";
 import {
   getHealth,
@@ -9,6 +8,7 @@ import {
   type FetchFn,
 } from "./api-client.js";
 import { COPY } from "./copy.js";
+import { wakeNotice } from "./decorations.js";
 import { createWakeTimer, type TimerApi } from "./wake-timer.js";
 
 export const VARIANTS: readonly Variant[] = ["correct", "subtle", "naive"];
@@ -232,11 +232,9 @@ export function createCryptView(root: HTMLElement, deps: CryptViewDeps): CryptVi
   };
 
   const loadCatalog = async (restore: Selection | undefined): Promise<void> => {
-    const skeleton = el("img");
-    for (const [name, value] of Object.entries(decorationAttrs("skeleton"))) skeleton.setAttribute(name, value);
     const wake = createWakeTimer({
       ...deps.timers,
-      onWake: () => status.replaceChildren(el("p", { text: COPY.wakingCrypt }), skeleton),
+      onWake: () => status.replaceChildren(...wakeNotice(COPY.wakingCrypt)),
       onSettled: () => status.replaceChildren(),
     });
     status.replaceChildren();
