@@ -156,12 +156,12 @@ Rules for every task:
   - Run `scripts/run-samples.sh`. Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Deploy checkpoint
-  - [ ] 5.1 Build and verify the app image locally
+  - [x] 5.1 Build and verify the app image locally
     - `docker build -f Dockerfile.app` and run `scripts/check-app-image.sh`; confirm `/app.js`, `/app.css`, a font and `/decor/skeleton.svg` answer 200 from the container
     - Record observations needed for `docs/kiro-log.md`
     - Run `scripts/run-samples.sh`; it must pass
     - _Requirements: 1.9, 12.11_
-  - [ ] 5.2 Deploy to Render and verify in the browser (MANUAL, user's Render account)
+  - [x] 5.2 Deploy to Render and verify in the browser (MANUAL, user's Render account)
     - Manual step for the user: create or update the Render free Docker web service from this repository using `Dockerfile.app`. The agent does not automate this and has no access to the Render account
     - Manual step for the user: open the deployed URL and confirm the page loads, Summon runs a proof to a Verdict, and after the service has slept the "Waking the crypt…" notice appears and then disappears when the server answers
     - Manual step for the user: report any failure so it can be fixed in a follow-up task
