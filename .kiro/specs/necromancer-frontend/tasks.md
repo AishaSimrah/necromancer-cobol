@@ -186,7 +186,7 @@ Rules for every task:
     - `tests/frontend/decorations.test.ts`: with a minimal fake `document`, every kind from `decorationAttrs` is applied unchanged; no `style` attribute is ever set
     - _Requirements: 10.1, 12.8_
 
-- [ ] 7. Verification
+- [x] 7. Verification
   - [x] 7.1 Write the static audit test
     - File: `tests/frontend/static-audit.test.ts`
     - Fails if `public/index.html`, `public/app.css` or `public/app.js` contains an inline `style` attribute, an inline `<script>` body, a `<style>` element or a third-party origin URL; `public/app.js` contains no `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `.style.` or `setAttribute("style"`
@@ -196,7 +196,7 @@ Rules for every task:
     - Scans every `public/decor/*.svg` for `<style`, `style=`, `<script`, `on*=` attributes, `data:` and external `href`
     - Uses the shared helper that fails with "Run npm run build:frontend && npm run build:fonts first" when generated files are missing; no skip
     - _Requirements: 1.3, 1.4, 1.6, 1.7, 10.1, 10.4, 10.9, 12.7, 12.8, 12.9_
-  - [~] 7.2 Write the smoke test
+  - [x] 7.2 Write the smoke test
     - File: `tests/frontend/static.smoke.test.ts`
     - Starts the Server in process with the fake Oracle backend used by `tests/server/`, requests `GET /`, `GET /app.js`, `GET /app.css`, `GET /fonts/jetbrains-mono-400.woff2` and `GET /decor/skeleton.svg`, and checks status 200 and the content types from the Server's static table
     - _Requirements: 1.9, 12.10_
