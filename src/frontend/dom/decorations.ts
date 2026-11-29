@@ -43,14 +43,13 @@ export interface MotionDeps {
   readonly reducedMotion: () => boolean;
 }
 
-export const SUMMON_SMOKE_MS = 1000;
 export const GHOST_FADE_MS = 600;
 const VERDICT_GHOST_MAX = 20;
 
 export interface RitualGhosts {
   /** Sets the ghost count and speed from a progress line. No-op under reduced motion. */
   update(completed: number, target: number): void;
-  /** Fades the ghosts and the smoke out, then removes them. */
+  /** Fades the ghosts out, then removes them. */
   finish(): void;
 }
 
@@ -64,10 +63,9 @@ function removeSpeedClasses(node: HTMLElement): void {
   }
 }
 
-/** Ritual ghosts and smoke, appended to `host`. */
+/** Ritual ghosts, appended to `host`. */
 export function createRitualGhosts(host: HTMLElement, deps: MotionDeps): RitualGhosts {
   let ghosts: HTMLElement[] = [];
-  let smoke: HTMLElement | undefined;
 
   const grow = (count: number): void => {
     while (ghosts.length < count) {
@@ -81,11 +79,6 @@ export function createRitualGhosts(host: HTMLElement, deps: MotionDeps): RitualG
   return {
     update(completed: number, target: number): void {
       if (deps.reducedMotion()) return;
-      if (smoke === undefined) {
-        smoke = createDecoration("smoke");
-        smoke.classList.add("ritual-smoke");
-        host.append(smoke);
-      }
       grow(ritualGhostCount(completed, target));
       const speed = `ghost-speed-${ritualSpeedStep(completed, target)}`;
       for (const ghost of ghosts) {
@@ -94,9 +87,8 @@ export function createRitualGhosts(host: HTMLElement, deps: MotionDeps): RitualG
       }
     },
     finish(): void {
-      const leaving = smoke === undefined ? ghosts : [...ghosts, smoke];
+      const leaving = ghosts;
       ghosts = [];
-      smoke = undefined;
       for (const node of leaving) node.classList.add("decor-fade-out");
       if (leaving.length === 0) return;
       deps.timers.setTimeout(() => {
@@ -104,15 +96,6 @@ export function createRitualGhosts(host: HTMLElement, deps: MotionDeps): RitualG
       }, GHOST_FADE_MS);
     },
   };
-}
-
-/** Smoke plume for the Summon button. Removed after SUMMON_SMOKE_MS (below 1200 ms). */
-export function playSummonSmoke(host: HTMLElement, deps: MotionDeps): void {
-  if (deps.reducedMotion()) return;
-  const plume = createDecoration("smoke");
-  plume.classList.add("summon-smoke");
-  host.append(plume);
-  deps.timers.setTimeout(() => plume.remove(), SUMMON_SMOKE_MS);
 }
 
 /** Red ghosts that rise once in the Verdict. Returns the number added. */

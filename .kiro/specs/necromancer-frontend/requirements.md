@@ -32,7 +32,7 @@ Facts about the API that these requirements rely on:
 - **Match_Score**: The `matchScore` field of a Report_Line, shown as a percentage.
 - **Mismatch**: One entry of the `mismatches` array of a Report_Line.
 - **Wake_Delay**: The interval of 3000 ms after a Proof request is sent in which no response header or first stream line has arrived.
-- **Decoration**: A purely visual element (skeleton, ghost, smoke, fog) that carries no information.
+- **Decoration**: A purely visual element (skeleton, ghost, fog) that carries no information.
 - **Skeleton**: The original SVG Decoration of a skeleton hanging from a rope.
 - **Ritual_Ghost**: An original SVG ghost Decoration shown during the Ritual.
 - **Verdict_Ghost**: A small red original SVG ghost Decoration shown in the Verdict, one per Mismatch.
@@ -89,7 +89,7 @@ Facts about the API that these requirements rely on:
 3. WHEN the Summon button is activated, THE Frontend SHALL move to the Ritual and SHALL disable the Summon button and the Sample and Variant selectors until the Proof ends.
 4. WHILE a Proof is in progress, THE Frontend SHALL ignore further activation of the Summon button.
 5. WHILE the Sample detail has not loaded, THE Frontend SHALL keep the Summon button disabled.
-6. WHEN the Summon button is activated and Reduced_Motion is not set, THE Frontend SHALL play a smoke plume above the button for at most 1200 ms.
+6. (removed: the smoke plume was dropped because it read as a snake)
 7. THE Summon button, the Sample cards and the Variant selector SHALL be operable by keyboard and SHALL show a visible focus indicator.
 
 ### Requirement 4: The Ritual, stream reading and progress
@@ -102,7 +102,7 @@ Facts about the API that these requirements rely on:
 2. WHEN a Progress_Line arrives, THE Frontend SHALL show `completed` of `target` as text, a progress bar, and the running `matched`, `mismatches` and `inconclusive` counts from that line.
 3. THE Frontend SHALL NOT compute, show or store a Match_Score while the Ritual is shown.
 4. THE Frontend SHALL NOT show any percentage derived from `matched`, `mismatches` or `inconclusive` while the Ritual is shown.
-5. WHILE the Ritual is shown, THE Frontend SHALL show a smoke animation built from SVG and CSS.
+5. (removed: the smoke plume was dropped because it read as a snake)
 6. WHILE the Ritual is shown, THE Frontend SHALL show the `group` of the latest Progress_Line.
 7. IF a stream line is not valid JSON or has an unknown `type`, THEN THE Frontend SHALL treat the Proof as failed, abort the request and show the Error state of Requirement 7 with a fixed message that the server sent an unreadable response.
 8. IF the stream ends without a Report_Line or an Error_Line, THEN THE Frontend SHALL show the Interrupted state of Requirement 6 and no Match_Score.
@@ -203,7 +203,7 @@ Facts about the API that these requirements rely on:
 2. THE Frontend SHALL place every Decoration behind text content in stacking order and SHALL set `pointer-events` to `none` on every Decoration.
 3. THE Frontend SHALL place the Ritual_Ghosts and Verdict_Ghosts only in the text-free `ritual-stage` and `ghost-graveyard` areas, so that no such Decoration overlaps the Match_Score, the Mismatch table, a source panel or any other text.
 4. THE Frontend SHALL animate Decorations only through the CSS properties `transform` and `opacity`.
-5. WHILE Reduced_Motion is set, THE Frontend SHALL remove the Skeleton swing, the Ritual_Ghost drift, the smoke plume, the progress count-up and the row rise animation, and SHALL fade each Decoration in over at most 300 ms or show it static.
+5. WHILE Reduced_Motion is set, THE Frontend SHALL remove the Skeleton swing, the Ritual_Ghost drift, the progress count-up and the row rise animation, and SHALL fade each Decoration in over at most 300 ms or show it static.
 6. THE Frontend SHALL use text and background colors with a contrast ratio of at least 4.5:1 for body text and code.
 7. THE Frontend SHALL convey match and mismatch through text labels in addition to color.
 8. THE Frontend SHALL announce a change of state (Crypt, Ritual, Verdict, Error) to assistive technology through a live region and SHALL move keyboard focus to the new state heading.

@@ -12,7 +12,6 @@ import {
   addVerdictGhosts,
   createCryptSkeleton,
   createRitualGhosts,
-  playSummonSmoke,
   setSkeletonFast,
   wakeNotice,
   type MotionDeps,
@@ -204,7 +203,6 @@ export function boot(): void {
       state = initialRitualState();
       ritualGhosts.finish();
       ritualGhosts = createRitualGhosts(shells.ritualStage, motion);
-      playSummonSmoke(shells.app, motion);
       ritualView = createRitualView(shells.ritualRoot, {
         onCancel: () => session.cancel(),
         now: () => Date.now(),

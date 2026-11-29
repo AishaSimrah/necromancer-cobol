@@ -6,7 +6,7 @@ import { PUBLIC_DIR, REPO_ROOT, readPublic, requirePublicFile } from "./generate
 
 // Static audit of the built page. Validates: Requirements 1.3, 1.4, 1.6, 1.7, 10.1, 10.4, 10.9, 12.7, 12.8, 12.9
 
-const KINDS: readonly DecorationKind[] = ["skeleton", "ghost-a", "ghost-b", "verdict-ghost", "smoke", "fog"];
+const KINDS: readonly DecorationKind[] = ["skeleton", "ghost-a", "ghost-b", "verdict-ghost", "fog"];
 const PAGE_FILES: readonly string[] = ["index.html", "app.css", "app.js"];
 const ABSOLUTE_URL = /(?:https?:)?\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+/i;
 
@@ -122,7 +122,7 @@ describe("static audit: public/decor/*.svg", () => {
   const files = readdirSync(dir).filter((f) => f.endsWith(".svg"));
 
   it("has the expected artwork", () => {
-    expect(files.length).toBeGreaterThanOrEqual(5);
+    expect(files.length).toBeGreaterThanOrEqual(4);
   });
 
   for (const file of files) {

@@ -33,7 +33,7 @@ flowchart TB
             RitualView["ritual-view.ts"]
             VerdictView["verdict-view.ts"]
             ErrorView["error-view.ts"]
-            Decorations["decorations.ts\n(img factory: skeleton, ghosts, smoke, fog)"]
+            Decorations["decorations.ts\n(img factory: skeleton, ghosts, fog)"]
             ApiClient["api-client.ts\n(fetch wrappers)"]
             ProofSession["proof-session.ts\n(AbortController, retry timer, pagehide)"]
             WakeTimer["wake-timer.ts\n(injected setTimeout)"]
@@ -380,7 +380,7 @@ export function wakeVisible(elapsedMs: number, firstByteAtMs: number | undefined
 ### 10. `src/frontend/core/decor-spec.ts`: decoration attribute factory
 
 ```ts
-export type DecorationKind = "skeleton" | "ghost-a" | "ghost-b" | "verdict-ghost" | "smoke" | "fog";
+export type DecorationKind = "skeleton" | "ghost-a" | "ghost-b" | "verdict-ghost" | "fog";
 export function decorationAttrs(kind: DecorationKind): Readonly<Record<string, string>>;
 ```
 
@@ -462,10 +462,10 @@ Headings are "The Crypt", "The Ritual", "The Verdict" (Req 11.3). The perfect-sc
 ### 15. Ritual view (Req 4, 8)
 
 - Progress text "`completed` of `target`", a progress bar with class `.progress-step-N`, running `matched`, `mismatches`, `inconclusive` counts and the latest `group` (Req 4.2, 4.6). No score and no percentage is computed or shown (Req 4.3, 4.4).
-- A smoke animation built from `smoke.svg` and CSS (Req 4.5), and a cancel button (Req 4.10).
+- A cancel button (Req 4.10). Req 4.5 is removed.
 - Live region: a visually hidden `aria-live="polite"` element. Progress text updates go through `shouldAnnounce(lastAnnouncedAtMs, now)`, so at most one update per second (Req 4.11).
 - Ritual_Ghosts (not under Reduced_Motion): on each progress line the DOM layer sets the number of ghost `<img>` elements to `ritualGhostCount(completed, target)` (2 to 12), uses `ghost-a.svg` and `ghost-b.svg` alternately (two distinct original shapes, Req 8.5), gives each a `.ghost-slot-K` class, and sets one class `.ghost-speed-N` from `ritualSpeedStep(completed, target)` (Req 8.2). Ghosts are removed from the DOM after a fade-out (`opacity` transition) when the Ritual ends (Req 8.4).
-- Summon smoke plume (Req 3.6): a `smoke.svg` decoration above the button, shown for at most 1200 ms and skipped when Reduced_Motion is set.
+- Req 3.6 is removed.
 - While in `busy` view: the text `COPY.busyWaiting(busyAttempt)` and a cancel button, which calls `proof-session` cancel.
 
 ### 16. Verdict view (Req 6, 7.1 to 7.6, 9)
@@ -519,11 +519,11 @@ All strings are inserted as text content (Req 7.15). A "return to the Crypt" but
 
 ### 18. Decorations and their delivery (Req 1.6, 10)
 
-Every SVG Decoration is a same-origin `.svg` file under `public/decor/`, **original artwork**: `skeleton.svg`, `ghost-a.svg`, `ghost-b.svg`, `verdict-ghost.svg` (red `#FF777A`) and `smoke.svg`. The `.svg` files contain no `<style>` element, no `style` attribute, no `<script>`, no `onload` or other event attribute, no `data:` URL and no external `href` or `xlink:href`; colors are set with presentation attributes (`fill`, `stroke`). The server serves them as `image/svg+xml; charset=utf-8` (existing `.svg` entry in `static-files.ts`).
+Every SVG Decoration is a same-origin `.svg` file under `public/decor/`, **original artwork**: `skeleton.svg`, `ghost-a.svg`, `ghost-b.svg` and `verdict-ghost.svg` (red `#FF777A`). The `.svg` files contain no `<style>` element, no `style` attribute, no `<script>`, no `onload` or other event attribute, no `data:` URL and no external `href` or `xlink:href`; colors are set with presentation attributes (`fill`, `stroke`). The server serves them as `image/svg+xml; charset=utf-8` (existing `.svg` entry in `static-files.ts`).
 
 `dom/decorations.ts` creates `<img>` elements with `createElement("img")` and the attribute map from `decorationAttrs(kind)`: `src="/decor/<file>.svg"`, `alt=""`, `aria-hidden="true"`, `data-decoration`, and classes `decor decor-<kind>`. There is no `innerHTML`, no `data:` URL, no `style` attribute and no third-party artwork. The CSS for `.decor` sets `pointer-events: none`, a `z-index` below content, and low-opacity rules (at most 0.15 over text, Req 10.3); the elements are not focusable (no `tabindex`, `<img>` is not interactive). Animations are applied to the `<img>` through CSS classes and use only `transform` and `opacity` (Req 10.4). Fog layers are empty `<div>` elements with the same attribute map minus `src`/`alt`.
 
-**Reduced_Motion CSS (Req 10.5, 3.6, 5.4, 8.1, 6.3).** One `@media (prefers-reduced-motion: reduce)` block removes: the Skeleton swing, the Ritual_Ghost drift, the smoke plume (Ritual smoke and Summon plume), fog and ember drift, the row rise (`.row-rise` animation set to `none`), and the Verdict_Ghost rise. Decorations are then shown static or fade in over at most 300 ms. The count-up is removed in JavaScript through `matchMedia` (the final value is shown at once).
+**Reduced_Motion CSS (Req 10.5, 5.4, 8.1, 6.3).** One `@media (prefers-reduced-motion: reduce)` block removes: the Skeleton swing, the Ritual_Ghost drift, fog and ember drift, the row rise (`.row-rise` animation set to `none`), and the Verdict_Ghost rise. Decorations are then shown static or fade in over at most 300 ms. The count-up is removed in JavaScript through `matchMedia` (the final value is shown at once).
 
 ### 19. State changes, focus and live region (Req 10.8)
 

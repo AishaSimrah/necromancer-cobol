@@ -1,4 +1,4 @@
-﻿import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fc from "fast-check";
 import {
@@ -104,11 +104,9 @@ describe("ritual-stage", () => {
     reducedMotion: () => value,
   });
 
-  it("holds the ghosts and the smoke, and nothing else", () => {
+  it("holds only aria-hidden ghosts", () => {
     const stage = new FakeElement("div");
     createRitualGhosts(asHtml(stage), reduced(false)).update(5, 10);
-    const smoke = stage.children.filter((c) => c.classList.has("ritual-smoke"));
-    expect(smoke).toHaveLength(1);
     expect(stage.children.length).toBeGreaterThan(1);
     expect(stage.children.every((c) => c.attrs.get("aria-hidden") === "true")).toBe(true);
   });
@@ -126,7 +124,6 @@ describe("ritual-stage", () => {
     expect(box).toMatch(/overflow:\s*hidden/);
     expect(box).toMatch(/height:\s*200px/);
     for (let n = 1; n <= 12; n += 1) expect(rule(`.ghost-slot-${n}`)).toMatch(/position:\s*absolute/);
-    expect(rule(".ritual-smoke")).toMatch(/position:\s*absolute/);
   });
 });
 
@@ -157,7 +154,7 @@ describe("crypt skeleton", () => {
     const wide = /@media \(min-width: 1100px\) \{([\s\S]*?)\r?\n\}\r?\n/.exec(css)?.[1] ?? "";
     expect(wide).toMatch(/\.crypt-skeleton \{[^}]*display:\s*block/);
     expect(wide).toMatch(/\.crypt-skeleton \{[^}]*pointer-events:\s*none/);
-    expect(wide).toMatch(/\.crypt-skeleton \{[^}]*top:\s*0/);
+    expect(wide).toMatch(/\.crypt-skeleton \{[^}]*top:\s*128px/);
     expect(wide).toMatch(/\.crypt-skeleton\.skeleton-fast/);
     const swing = /@keyframes skeleton-swing \{([\s\S]*?)\r?\n\}\r?\n/.exec(css)?.[1] ?? "";
     expect(swing).toMatch(/transform:/);
@@ -172,7 +169,7 @@ describe("decor svg files", () => {
   const forbidden = /<style|style=|<script|\son\w+=|<image|<use|<foreignObject|https?:\/\/(?!www\.w3\.org\/2000\/svg)/;
 
   it("every decor file is a plain SVG with no forbidden constructs", () => {
-    for (const name of ["skeleton", "ghost-a", "ghost-b", "verdict-ghost", "smoke"]) {
+    for (const name of ["skeleton", "ghost-a", "ghost-b", "verdict-ghost"]) {
       const text = read(name);
       expect(text).toMatch(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       expect(text).not.toMatch(forbidden);
@@ -180,14 +177,4 @@ describe("decor svg files", () => {
     }
   });
 
-  it("smoke.svg is five to seven gradient circles with no paths", () => {
-    const text = read("smoke");
-    const circles = text.match(/<circle /g) ?? [];
-    expect(circles.length).toBeGreaterThanOrEqual(5);
-    expect(circles.length).toBeLessThanOrEqual(7);
-    expect(text).toMatch(/<radialGradient/);
-    expect(text).toMatch(/stop-opacity="0"/);
-    expect(text).not.toMatch(/<path|stroke/);
-    for (const fill of text.match(/fill="[^"]*"/g) ?? []) expect(fill).toMatch(/^fill="url\(#[\w-]+\)"$/);
-  });
 });
