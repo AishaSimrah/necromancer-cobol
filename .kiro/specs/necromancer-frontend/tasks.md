@@ -173,7 +173,7 @@ Rules for every task:
     - `dom/decorations.ts`: `createElement("img")` (or `div` for fog) with attributes from `decorationAttrs(kind)` applied by `setAttribute`
     - Show the Skeleton with "Waking the crypt…" in the Crypt and the Ritual while the wake timer has fired, and remove both on first headers or line, on catalog success and on failure
     - _Requirements: 1.6, 5.1, 5.2, 5.4, 5.6, 8.5, 9.5, 10.1, 10.9_
-  - [ ] 6.2 Add Ritual ghosts, Summon smoke and Verdict ghosts
+  - [x] 6.2 Add Ritual ghosts, Summon smoke and Verdict ghosts
     - Ritual: on each progress line set the number of ghost images to `ritualGhostCount`, alternate `ghost-a.svg` and `ghost-b.svg`, give each `.ghost-slot-K`, set one `.ghost-speed-N` from `ritualSpeedStep`, fade out and remove at the end of the Ritual; smoke animation in the Ritual; skip ghosts when `matchMedia` reduced motion matches
     - Summon smoke plume above the button for at most 1200 ms, skipped under reduced motion
     - Verdict: `verdictGhostCount(mismatchCount, displayedRows, matchScore)` red ghosts rising once (cap 20); none at score 1; none in error and Interrupted views

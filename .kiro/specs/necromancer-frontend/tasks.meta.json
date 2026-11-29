@@ -189,6 +189,18 @@
         "chatSessionId": "sess_72bf18b9-b308-44f1-b1cf-6964fb41c99b",
         "timestamp": 1795935825246
       }
+    ],
+    "6.2 Add Ritual ghosts, Summon smoke and Verdict ghosts": [
+      {
+        "executionId": "ee175e43-71a9-469f-ac76-035ac5bd8c26",
+        "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
+        "timestamp": 1795949224754
+      },
+      {
+        "executionId": "ee175e43-71a9-469f-ac76-035ac5bd8c26",
+        "chatSessionId": "sess_74be0281-635a-4ff5-b197-07c028be6b80",
+        "timestamp": 1795949854179
+      }
     ]
   }
 }

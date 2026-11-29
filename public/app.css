@@ -937,3 +937,161 @@ button:disabled {
 .content-host {
   display: block;
 }
+
+/* Task 6.2 decorations: ritual smoke, summon smoke, fade-out, verdict ghosts (transform and opacity only) */
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.8);
+  }
+  40% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.4);
+  }
+}
+
+@keyframes verdict-ghost-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 0.12;
+    transform: translateY(0);
+  }
+}
+
+.decor {
+  pointer-events: none;
+}
+
+.decor-fade-out {
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.ritual-smoke {
+  position: fixed;
+  bottom: 4%;
+  right: 8%;
+  width: 120px;
+  height: 120px;
+  z-index: 0;
+  animation: smoke-rise 9s ease-in-out infinite;
+}
+
+.summon-smoke {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  z-index: 2;
+  animation: smoke-rise 1s ease-in-out both;
+}
+
+.verdict-ghost-rise {
+  position: fixed;
+  bottom: 6%;
+  width: 56px;
+  height: 56px;
+  z-index: 0;
+  opacity: 0.12;
+  animation: verdict-ghost-rise 1s ease-in-out both;
+}
+.verdict-ghost-1 {
+  left: 3%;
+  animation-delay: 0s;
+}
+.verdict-ghost-2 {
+  left: 7.7%;
+  animation-delay: 0.05s;
+}
+.verdict-ghost-3 {
+  left: 12.4%;
+  animation-delay: 0.1s;
+}
+.verdict-ghost-4 {
+  left: 17.1%;
+  animation-delay: 0.15s;
+}
+.verdict-ghost-5 {
+  left: 21.8%;
+  animation-delay: 0.2s;
+}
+.verdict-ghost-6 {
+  left: 26.5%;
+  animation-delay: 0.25s;
+}
+.verdict-ghost-7 {
+  left: 31.2%;
+  animation-delay: 0.3s;
+}
+.verdict-ghost-8 {
+  left: 35.9%;
+  animation-delay: 0.35s;
+}
+.verdict-ghost-9 {
+  left: 40.6%;
+  animation-delay: 0.4s;
+}
+.verdict-ghost-10 {
+  left: 45.3%;
+  animation-delay: 0.45s;
+}
+.verdict-ghost-11 {
+  left: 50%;
+  animation-delay: 0.5s;
+}
+.verdict-ghost-12 {
+  left: 54.7%;
+  animation-delay: 0.55s;
+}
+.verdict-ghost-13 {
+  left: 59.4%;
+  animation-delay: 0.6s;
+}
+.verdict-ghost-14 {
+  left: 64.1%;
+  animation-delay: 0.65s;
+}
+.verdict-ghost-15 {
+  left: 68.8%;
+  animation-delay: 0.7s;
+}
+.verdict-ghost-16 {
+  left: 73.5%;
+  animation-delay: 0.75s;
+}
+.verdict-ghost-17 {
+  left: 78.2%;
+  animation-delay: 0.8s;
+}
+.verdict-ghost-18 {
+  left: 82.9%;
+  animation-delay: 0.85s;
+}
+.verdict-ghost-19 {
+  left: 87.6%;
+  animation-delay: 0.9s;
+}
+.verdict-ghost-20 {
+  left: 92.3%;
+  animation-delay: 0.95s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ritual-smoke,
+  .summon-smoke,
+  .verdict-ghost-rise {
+    animation: none;
+  }
+
+  .decor-fade-out {
+    transition: none;
+  }
+}

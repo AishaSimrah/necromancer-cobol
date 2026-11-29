@@ -7,7 +7,15 @@ import {
 } from "../core/view-state.js";
 import type { Selection } from "../core/selection.js";
 import { COPY } from "./copy.js";
-import { wakeNotice } from "./decorations.js";
+import { verdictGhostCount } from "../core/ghost-count.js";
+import {
+  addVerdictGhosts,
+  createRitualGhosts,
+  playSummonSmoke,
+  wakeNotice,
+  type MotionDeps,
+  type RitualGhosts,
+} from "./decorations.js";
 import { createCryptView, type CryptView } from "./crypt-view.js";
 import { renderErrorView } from "./error-view.js";
 import { createProofSession, type ProofSession } from "./proof-session.js";
@@ -16,6 +24,7 @@ import { renderInterruptedView, renderVerdictView } from "./verdict-view.js";
 import { createWakeTimer } from "./wake-timer.js";
 
 interface Shells {
+  readonly app: HTMLElement;
   readonly live: HTMLElement;
   readonly crypt: HTMLElement;
   readonly cryptRoot: HTMLElement;
@@ -33,6 +42,7 @@ function required(id: string): HTMLElement {
 
 function findShells(): Shells {
   return {
+    app: required("app"),
     live: required("live-region"),
     crypt: required("view-crypt"),
     cryptRoot: required("crypt-root"),
@@ -81,6 +91,8 @@ export function boot(): void {
   let current: ViewName = "crypt";
   let selection: Selection | undefined;
   let ritualView: RitualView | undefined;
+  const motion: MotionDeps = { timers, reducedMotion };
+  let ritualGhosts: RitualGhosts = createRitualGhosts(shells.ritual, motion);
 
   const announceAndFocus = (view: ViewName): void => {
     const section = sectionFor(view, shells);
@@ -107,16 +119,24 @@ export function boot(): void {
       case "ritual":
       case "busy":
         ritualView?.update(state);
+        if (state.latestProgress !== undefined) {
+          ritualGhosts.update(state.latestProgress.completed, state.latestProgress.target);
+        }
         return;
       case "verdict":
         if (state.report !== undefined && selection !== undefined) {
-          renderVerdictView(shells.verdict, state.report, {
+          const report = state.report;
+          renderVerdictView(shells.verdict, report, {
             sampleName: selectedSampleName(shells, selection),
             selection,
             onReturn: returnToCrypt,
             requestAnimationFrame: (cb) => window.requestAnimationFrame(cb),
             prefersReducedMotion: reducedMotion,
           });
+          addVerdictGhosts(
+            shells.verdict,
+            verdictGhostCount(report.mismatchCount, report.mismatches.length, report.matchScore),
+          );
         }
         return;
       case "interrupted":
@@ -135,7 +155,10 @@ export function boot(): void {
     current = view;
     cryptView.setProofRunning(view === "ritual" || view === "busy");
     showSection(view);
-    render(view);
+    if (view !== "ritual" && view !== "busy") ritualGhosts.finish();
+    // Terminal views render once, so the Verdict ghosts rise only once.
+    const terminal = view === "verdict" || view === "interrupted" || view === "error";
+    if (changed || !terminal) render(view);
     if (changed) announceAndFocus(view);
   };
 
@@ -162,6 +185,9 @@ export function boot(): void {
     onSummon: (chosen: Selection): void => {
       selection = chosen;
       state = initialRitualState();
+      ritualGhosts.finish();
+      ritualGhosts = createRitualGhosts(shells.ritual, motion);
+      playSummonSmoke(shells.app, motion);
       ritualView = createRitualView(shells.ritualRoot, {
         onCancel: () => session.cancel(),
         now: () => Date.now(),
