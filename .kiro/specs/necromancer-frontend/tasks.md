@@ -144,7 +144,7 @@ Rules for every task:
     - `public/app.css`: palette and typography from the theme (near-black background, `#38F888`, `#FF777A`, Cinzel for logo and screen titles only), three `@font-face` rules with `font-display: swap`, tombstone cards, 900 px breakpoint, panel and table `overflow-x: auto`, 44 px touch targets, `:focus-visible` outline, class families `.ghost-slot-1..12`, `.ghost-speed-1..4`, `.progress-step-0..20`, `.row-rise` and `.row-rise-0..19` (only `transform` and `opacity` in keyframes)
     - `src/frontend/main.ts` imports `dom/boot.ts` only
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 3.3, 3.7, 10.6, 10.7, 10.8, 11.1, 11.2, 11.3, 11.5, 11.6, 11.7, 11.8_
-  - [ ]* 3.5 Write unit tests for the DOM-independent helpers
+  - [x] 3.5 Write unit tests for the DOM-independent helpers
     - `tests/frontend/copy.test.ts`: `httpStatus(status)` contains the status number; `busyWaiting(n)` contains the attempt number and the required text; no copy string matches `/proven|proof of|guarantee/i`
     - `tests/frontend/wake-timer.test.ts`: fake timers; timer cleared before 3000 ms never fires; fires at 3000 ms; cleared on first byte
     - `tests/frontend/proof-session.test.ts`: fake `fetch` and timers; request body has exactly `sampleId` and `variant`; busy retries every 5000 ms and stops after 6; cancel clears the timer and sends no further request; `unreadable` aborts; stream end without terminal line dispatches `stream-ended`; network failure and non-200 without Error_Line map to the fixed client failures

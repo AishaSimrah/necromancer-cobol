@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Task verifier",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "A spec task just finished. Run npm run typecheck and npm run lint, and\nnpx vitest --run. Report in at most 4 lines: whether each passed, and the\n\"Test Files\" and \"Tests\" totals. If anything failed, name the file and the\nfirst error. Do not edit any files and do not mark any task complete."
+      },
+      "enabled": true
+    }
+  ]
+}
