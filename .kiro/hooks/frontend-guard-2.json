@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Frontend guard",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "The agent just finished. If it changed any file under src/frontend or\npublic/app.css (use git status to see which), check those files for:\ninnerHTML, inline style or setAttribute(\"style\"), data: URLs, and animations\nother than transform and opacity. List violations with file and line. If no\nsuch file changed, or there are no violations, reply with one line: \"Frontend\nguard: clean.\" Do not edit any files."
+      },
+      "enabled": true
+    }
+  ]
+}

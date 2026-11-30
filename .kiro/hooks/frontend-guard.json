@@ -4,12 +4,13 @@
     {
       "name": "Frontend guard",
       "trigger": "PostFileSave",
-      "description": "On save of frontend TS or app.css, check the file against the frontend rules and report violations without editing.",
-      "matcher": "(src[\\\\/]frontend[\\\\/].*\\.ts|public[\\\\/]app\\.css)$",
       "action": {
         "type": "agent",
         "prompt": "A frontend file was just saved. Check that saved file against the project's frontend rules in .kiro/steering (read the relevant steering files first). Rules to enforce: (1) no innerHTML; (2) no inline style and no setAttribute(\"style\"); (3) no data: URLs; (4) animations may only use transform and opacity. Report each violation briefly with file path and line number, and propose the minimal fix. If there are no violations, reply with exactly one line saying the file is clean. Do NOT edit any files automatically."
-      }
+      },
+      "description": "On save of frontend TS or app.css, check the file against the frontend rules and report violations without editing.",
+      "matcher": "(src[\\\\/]frontend[\\\\/].*\\.ts|public[\\\\/]app\\.css)$",
+      "enabled": true
     }
   ]
 }
