@@ -201,7 +201,7 @@ Rules for every task:
     - Starts the Server in process with the fake Oracle backend used by `tests/server/`, requests `GET /`, `GET /app.js`, `GET /app.css`, `GET /fonts/jetbrains-mono-400.woff2` and `GET /decor/skeleton.svg`, and checks status 200 and the content types from the Server's static table
     - _Requirements: 1.9, 12.10_
 
-- [ ] 8. Final checkpoint - Ensure all tests pass
+- [x] 8. Final checkpoint - Ensure all tests pass
   - Run `npm run typecheck`, `npm run lint`, `npx vitest --run` and `scripts/run-samples.sh`; the sample equivalence result must be unchanged
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 12.11_
