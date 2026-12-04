@@ -5,7 +5,7 @@
 **Live demo:** https://necromancer-cobol.onrender.com
 (Free hosting sleeps when idle, so the first load can take about 50 seconds. The page says "Waking the crypt…" while it wakes.)
 
-**Demo video:** [PASTE YOUTUBE LINK]
+**Demo video:** 
 
 Kiroween 2026 entry, **Resurrection** category. Built with [Kiro](https://kiro.dev).
 
